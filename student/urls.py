@@ -11,6 +11,7 @@ urlpatterns = [
     path("teacher/students/add/", views.add_student, name="add_student"),
     path("check-student/", views.check_student, name="check_student"),
     path("game-status/", views.game_status, name="game_status"),
+    path("api/keep-alive/", views.keep_alive, name="keep_alive"),
     path(
         "students/delete/<int:student_id>/",
         views.delete_student,

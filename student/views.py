@@ -7,6 +7,14 @@ from .models import Student, GameStatus
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_GET, require_POST
 from django.contrib.auth.models import User
+from django.utils import timezone
+
+def keep_alive(request):
+    return JsonResponse({
+        "status": "ok",
+        "service": "Django API",
+        "timestamp": timezone.now().isoformat(),
+    })
 
 def login_user(request):
 
