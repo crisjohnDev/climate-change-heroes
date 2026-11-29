@@ -508,13 +508,13 @@ tr:last-child td {
                             Stage
                         </th>
 
-                        <th>
-                            Monster
-                        </th>
+                        
+                           
+                       
 
-                        <th>
-                            Enemy
-                        </th>
+                       
+                           
+      
 
                         <th>
                             Difficulty
@@ -697,61 +697,9 @@ tr:last-child td {
                             <!-- =================================
                                  MONSTER
                             ================================== -->
-
-                            <td>
-
-                                {% if student.game_status %}
-
-                                    <span class="game-value">
-
-                                        Monster
-                                        {{ student.game_status.monster }}
-
-                                    </span>
-
-                                {% else %}
-
-                                    —
-
-                                {% endif %}
-
-                            </td>
-
-
                             <!-- =================================
                                  ENEMY
                             ================================== -->
-
-                            <td>
-
-                                {% if student.game_status %}
-
-                                    {% if student.game_status.enemy_number > 3 %}
-
-                                        <span class="game-value">
-                                            Boss
-                                        </span>
-
-                                    {% else %}
-
-                                        <span class="game-value">
-
-                                            Enemy
-                                            {{ student.game_status.enemy_number }}
-
-                                        </span>
-
-                                    {% endif %}
-
-                                {% else %}
-
-                                    —
-
-                                {% endif %}
-
-                            </td>
-
-
                             <!-- =================================
                                  DIFFICULTY
                             ================================== -->
