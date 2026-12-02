@@ -1,17 +1,34 @@
+
 {% extends "base.html" %}
 
 {% block title %}
-    Add Student
+    Add Student | Learning Game
 {% endblock %}
 
 {% block content %}
 
 <style>
+    /* =====================================================
+       GAMIFIED ADD STUDENT PAGE
+    ===================================================== */
+
+    :root {
+        --game-green: #16a34a;
+        --game-dark: #14532d;
+        --game-light: #f0fdf4;
+        --game-yellow: #facc15;
+        --game-blue: #3b82f6;
+        --game-border: #dcfce7;
+        --game-text: #166534;
+    }
 
     .student-page {
-        max-width: 850px;
+        max-width: 900px;
         margin: 0 auto;
+        padding-bottom: 35px;
     }
+
+    /* HEADER */
 
     .student-page-header {
         margin-bottom: 25px;
@@ -20,91 +37,198 @@
     .back-link {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        color: var(--text-muted);
+        gap: 7px;
+        color: #64748b;
         text-decoration: none;
         font-size: 13px;
-        font-weight: 500;
-        margin-bottom: 18px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        transition: 0.2s ease;
     }
 
     .back-link:hover {
-        color: var(--primary);
+        color: var(--game-green);
+        transform: translateX(-3px);
+    }
+
+    .page-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #dcfce7;
+        color: #15803d;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
     }
 
     .student-page-header h1 {
-        font-size: 28px;
-        font-weight: 700;
-        color: var(--text-main);
-        margin-bottom: 6px;
+        font-size: 30px;
+        font-weight: 900;
+        color: #14532d;
+        margin-bottom: 7px;
+        letter-spacing: -0.8px;
     }
 
     .student-page-header p {
-        color: var(--text-muted);
+        color: #64748b;
         font-size: 14px;
     }
 
+    /* HERO BANNER */
+
+    .student-hero {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        background: linear-gradient(120deg, #14532d, #16a34a);
+        border-radius: 20px;
+        padding: 27px 30px;
+        margin-bottom: 25px;
+        color: white;
+        box-shadow: 0 10px 25px rgba(22, 163, 74, 0.15);
+    }
+
+    .student-hero::before {
+        content: "";
+        position: absolute;
+        width: 190px;
+        height: 190px;
+        border: 25px solid rgba(255,255,255,0.07);
+        border-radius: 50%;
+        right: 65px;
+        top: -100px;
+    }
+
+    .student-hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .student-hero small {
+        display: block;
+        color: #bbf7d0;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        margin-bottom: 8px;
+    }
+
+    .student-hero h2 {
+        font-size: 22px;
+        font-weight: 900;
+        margin-bottom: 6px;
+    }
+
+    .student-hero p {
+        font-size: 13px;
+        color: #dcfce7;
+        line-height: 1.6;
+    }
+
+    .hero-icon {
+        position: relative;
+        z-index: 1;
+        width: 75px;
+        height: 75px;
+        min-width: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 20px;
+        font-size: 36px;
+    }
+
+    /* FORM CARD */
+
     .student-form-card {
-        background: var(--surface);
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius-lg);
+        background: #ffffff;
+        border: 1px solid #dcfce7;
+        border-radius: 20px;
         padding: 32px;
-        box-shadow: var(--shadow-sm);
+        box-shadow: 0 8px 25px rgba(20, 83, 45, 0.06);
     }
 
     .student-form-header {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 15px;
         margin-bottom: 28px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 22px;
+        border-bottom: 1px dashed #bbf7d0;
     }
 
     .student-form-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: var(--radius-md);
-        background: var(--primary-light);
-        color: var(--primary);
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+        border-radius: 16px;
+        background: #dcfce7;
+        color: #15803d;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 22px;
+        font-size: 26px;
     }
 
     .student-form-header h2 {
-        font-size: 17px;
-        font-weight: 700;
-        color: var(--text-main);
+        font-size: 18px;
+        font-weight: 900;
+        color: #14532d;
     }
 
     .student-form-header p {
-        margin-top: 3px;
+        margin-top: 4px;
         font-size: 12px;
-        color: var(--text-muted);
+        color: #64748b;
     }
+
+    .form-step {
+        display: inline-block;
+        background: #fef9c3;
+        color: #854d0e;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+        margin-top: 7px;
+    }
+
+    /* ERROR */
 
     .error-box {
         background: #fef2f2;
         border: 1px solid #fecaca;
         color: #b91c1c;
-        padding: 13px 15px;
-        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        border-radius: 12px;
         font-size: 13px;
-        margin-bottom: 22px;
+        margin-bottom: 23px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
     }
 
+    /* FORM FIELDS */
+
     .form-group {
-        margin-bottom: 22px;
+        margin-bottom: 24px;
     }
 
     .form-group label {
         display: block;
-        margin-bottom: 8px;
+        margin-bottom: 9px;
         font-size: 13px;
-        font-weight: 600;
-        color: var(--text-main);
+        font-weight: 800;
+        color: #14532d;
     }
 
     .required {
@@ -113,95 +237,180 @@
 
     .form-control {
         width: 100%;
-        height: 48px;
-        padding: 0 14px;
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius-sm);
-        background: var(--surface);
-        color: var(--text-main);
+        height: 50px;
+        padding: 0 15px;
+        border: 1.5px solid #d1fae5;
+        border-radius: 12px;
+        background: #fafffb;
+        color: #14532d;
         font-family: inherit;
         font-size: 14px;
         outline: none;
         transition: 0.2s ease;
     }
 
+    .form-control:hover {
+        border-color: #86efac;
+    }
+
     .form-control:focus {
-        border-color: var(--primary);
-        box-shadow:
-            0 0 0 3px rgba(5, 150, 105, 0.10);
+        border-color: #16a34a;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.10);
+    }
+
+    .form-control::placeholder {
+        color: #94a3b8;
     }
 
     .form-help {
         display: block;
-        margin-top: 7px;
+        margin-top: 8px;
         font-size: 12px;
-        color: var(--text-muted);
+        color: #94a3b8;
     }
+
+    /* GRADE SELECT */
+
+    select.form-control {
+        cursor: pointer;
+    }
+
+    /* FORM ACTIONS */
 
     .form-actions {
         display: flex;
-        justify-content: flex-end;
+        justify-content: space-between;
+        align-items: center;
         gap: 12px;
-        margin-top: 30px;
-        padding-top: 22px;
-        border-top: 1px solid var(--border-color);
+        margin-top: 32px;
+        padding-top: 23px;
+        border-top: 1px dashed #bbf7d0;
     }
 
     .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        height: 44px;
-        padding: 0 18px;
-        border-radius: var(--radius-sm);
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 12px;
         font-family: inherit;
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 800;
         text-decoration: none;
         cursor: pointer;
         transition: 0.2s ease;
     }
 
     .btn-secondary {
-        background: var(--surface);
-        color: var(--text-main);
-        border: 1px solid var(--border-color);
+        background: #f8fafc;
+        color: #475569;
+        border: 1px solid #e2e8f0;
     }
 
     .btn-secondary:hover {
-        background: var(--surface-subtle);
+        background: #f1f5f9;
+        transform: translateY(-2px);
     }
 
     .btn-primary {
-        background: var(--primary);
+        background: linear-gradient(135deg, #16a34a, #15803d);
         color: #ffffff;
-        border: 1px solid var(--primary);
+        border: 1px solid #15803d;
+        box-shadow: 0 5px 12px rgba(22, 163, 74, 0.2);
     }
 
     .btn-primary:hover {
-        background: var(--primary-hover);
+        background: linear-gradient(135deg, #15803d, #14532d);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(22, 163, 74, 0.25);
     }
 
-    @media (max-width: 600px) {
+    .btn-primary:active {
+        transform: scale(0.98);
+    }
 
-        .student-form-card {
-            padding: 24px 20px;
+    /* BOTTOM TIP */
+
+    .student-tip {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+        padding: 16px;
+        margin-top: 22px;
+    }
+
+    .student-tip-icon {
+        font-size: 20px;
+    }
+
+    .student-tip strong {
+        display: block;
+        color: #1e40af;
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .student-tip p {
+        color: #475569;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 600px) {
+        .student-page-header h1 {
+            font-size: 25px;
         }
 
-        .student-page-header h1 {
-            font-size: 23px;
+        .student-hero {
+            padding: 22px 20px;
+        }
+
+        .student-hero h2 {
+            font-size: 19px;
+        }
+
+        .hero-icon {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            font-size: 27px;
+        }
+
+        .student-form-card {
+            padding: 23px 19px;
+        }
+
+        .student-form-header {
+            gap: 12px;
         }
 
         .form-actions {
             flex-direction: column-reverse;
+            align-items: stretch;
         }
 
         .btn {
             width: 100%;
         }
-
     }
 
+    @media (max-width: 380px) {
+        .student-hero {
+            align-items: flex-start;
+        }
+
+        .hero-icon {
+            display: none;
+        }
+    }
 </style>
 
 
@@ -211,20 +420,42 @@
 
     <div class="student-page-header">
 
-        <a
-            href="{% url 'dashboard' %}"
-            class="back-link"
-        >
+        <a href="{% url 'dashboard' %}" class="back-link">
             ← Back to Dashboard
         </a>
 
-        <h1>
-            Add Student
-        </h1>
+        <div class="page-label">
+            🎮 TEACHER GAME CENTER
+        </div>
+
+        <h1>Add New Student</h1>
 
         <p>
-            Register a new student to your learning game.
+            Expand your classroom and bring another player into the learning adventure.
         </p>
+
+    </div>
+
+
+    <!-- HERO BANNER -->
+
+    <div class="student-hero">
+
+        <div class="student-hero-content">
+
+            <small>NEW PLAYER REGISTRATION</small>
+
+            <h2>Ready for a New Adventure?</h2>
+
+            <p>
+                Add a student to your classroom and let their learning journey begin!
+            </p>
+
+        </div>
+
+        <div class="hero-icon">
+            🎓
+        </div>
 
     </div>
 
@@ -236,54 +467,51 @@
         <div class="student-form-header">
 
             <div class="student-form-icon">
-                🎓
+                🏆
             </div>
 
             <div>
 
-                <h2>
-                    Student Information
-                </h2>
+                <h2>Student Information</h2>
 
                 <p>
-                    Enter the student's basic information.
+                    Complete the information below to register a new player.
                 </p>
+
+                <span class="form-step">
+                    PLAYER SETUP · STEP 01
+                </span>
 
             </div>
 
         </div>
 
 
-        <!-- ERROR -->
+        <!-- ERROR MESSAGE -->
 
         {% if error %}
 
             <div class="error-box">
-                {{ error }}
+                <span>⚠️</span>
+                <div>{{ error }}</div>
             </div>
 
         {% endif %}
 
 
-        <!-- FORM -->
+        <!-- STUDENT FORM -->
 
-        <form
-            method="POST"
-        >
+        <form method="POST">
 
             {% csrf_token %}
 
 
-            <!-- NAME -->
+            <!-- STUDENT NAME -->
 
             <div class="form-group">
 
                 <label for="name">
-
-                    Student Name
-
-                    <span class="required">*</span>
-
+                    Student Name <span class="required">*</span>
                 </label>
 
                 <input
@@ -305,16 +533,12 @@
             </div>
 
 
-            <!-- GRADE -->
+            <!-- GRADE LEVEL -->
 
             <div class="form-group">
 
                 <label for="grade">
-
-                    Grade Level
-
-                    <span class="required">*</span>
-
+                    Grade Level <span class="required">*</span>
                 </label>
 
                 <select
@@ -328,57 +552,33 @@
                         Select Grade Level
                     </option>
 
-                    <option
-                        value="Grade 7"
-                        {% if grade == "Grade 7" %}
-                            selected
-                        {% endif %}
-                    >
+                    <option value="Grade 7"
+                        {% if grade == "Grade 7" %}selected{% endif %}>
                         Grade 7
                     </option>
 
-                    <option
-                        value="Grade 8"
-                        {% if grade == "Grade 8" %}
-                            selected
-                        {% endif %}
-                    >
+                    <option value="Grade 8"
+                        {% if grade == "Grade 8" %}selected{% endif %}>
                         Grade 8
                     </option>
 
-                    <option
-                        value="Grade 9"
-                        {% if grade == "Grade 9" %}
-                            selected
-                        {% endif %}
-                    >
+                    <option value="Grade 9"
+                        {% if grade == "Grade 9" %}selected{% endif %}>
                         Grade 9
                     </option>
 
-                    <option
-                        value="Grade 10"
-                        {% if grade == "Grade 10" %}
-                            selected
-                        {% endif %}
-                    >
+                    <option value="Grade 10"
+                        {% if grade == "Grade 10" %}selected{% endif %}>
                         Grade 10
                     </option>
 
-                    <option
-                        value="Grade 11"
-                        {% if grade == "Grade 11" %}
-                            selected
-                        {% endif %}
-                    >
+                    <option value="Grade 11"
+                        {% if grade == "Grade 11" %}selected{% endif %}>
                         Grade 11
                     </option>
 
-                    <option
-                        value="Grade 12"
-                        {% if grade == "Grade 12" %}
-                            selected
-                        {% endif %}
-                    >
+                    <option value="Grade 12"
+                        {% if grade == "Grade 12" %}selected{% endif %}>
                         Grade 12
                     </option>
 
@@ -391,7 +591,7 @@
             </div>
 
 
-            <!-- BUTTONS -->
+            <!-- FORM BUTTONS -->
 
             <div class="form-actions">
 
@@ -399,19 +599,39 @@
                     href="{% url 'dashboard' %}"
                     class="btn btn-secondary"
                 >
-                    Cancel
+                    ← Cancel
                 </a>
 
                 <button
                     type="submit"
                     class="btn btn-primary"
                 >
-                    + Add Student
+                    + Register Student
                 </button>
 
             </div>
 
         </form>
+
+    </div>
+
+
+    <!-- HELPFUL TIP -->
+
+    <div class="student-tip">
+
+        <div class="student-tip-icon">💡</div>
+
+        <div>
+
+            <strong>Teacher Tip</strong>
+
+            <p>
+                Make sure the student's name and grade level are correct.
+                You can monitor the student's game progress from your Teacher Dashboard.
+            </p>
+
+        </div>
 
     </div>
 

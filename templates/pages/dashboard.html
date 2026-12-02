@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block content %}
@@ -5,265 +6,325 @@
 <style>
 
 /* =========================================================
-   DASHBOARD
+   GAMIFIED TEACHER DASHBOARD
+========================================================= */
+
+:root {
+    --game-green: #16a34a;
+    --game-dark: #166534;
+    --game-light: #dcfce7;
+    --game-blue: #3b82f6;
+    --game-yellow: #f59e0b;
+    --game-red: #ef4444;
+    --game-purple: #8b5cf6;
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+    --surface: #ffffff;
+    --page-bg: #f0fdf4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.dashboard-page {
+    width: 100%;
+    color: var(--text-dark);
+}
+
+/* =========================================================
+   HEADER
 ========================================================= */
 
 .page-header {
-    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
 }
 
-.page-header h1 {
+.header-content h1 {
     margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 800;
+    color: #14532d;
 }
 
-.page-header p {
+.header-content p {
     margin: 0;
-    color: #6b7280;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
 }
 
+.header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
 
 /* =========================================================
-   METRICS
+   HERO BANNER
+========================================================= */
+
+.game-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #166534, #15803d, #22c55e);
+    color: white;
+    border-radius: 18px;
+    padding: 30px 35px;
+    margin-bottom: 28px;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 10px 25px rgba(22, 101, 52, 0.13);
+}
+
+.game-banner::before,
+.game-banner::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.game-banner::before {
+    width: 250px;
+    height: 250px;
+    right: 100px;
+    top: -160px;
+}
+
+.game-banner::after {
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    bottom: -220px;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+}
+
+.banner-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #bbf7d0;
+    margin-bottom: 10px;
+}
+
+.banner-content h2 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.banner-content p {
+    margin: 0;
+    color: #dcfce7;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.banner-decoration {
+    position: relative;
+    z-index: 1;
+    font-size: 65px;
+    line-height: 1;
+    opacity: 0.95;
+    padding: 0 20px;
+}
+
+/* =========================================================
+   STAT CARDS
 ========================================================= */
 
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 35px;
+    gap: 18px;
+    margin-bottom: 30px;
 }
 
 .stat-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    right: -30px;
+    bottom: -35px;
+    background: var(--stat-soft);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    background: var(--stat-soft);
+}
+
+.stat-category {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: var(--stat-color);
+    text-transform: uppercase;
 }
 
 .stat-label {
-    font-size: 14px;
-    color: #6b7280;
-    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
 }
 
 .stat-number {
-    font-size: 32px;
-    font-weight: 700;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--text-dark);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
 }
 
+.stat-description {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.stat-students {
+    --stat-color: #16a34a;
+    --stat-soft: #dcfce7;
+}
+
+.stat-completed {
+    --stat-color: #2563eb;
+    --stat-soft: #dbeafe;
+}
+
+.stat-active {
+    --stat-color: #d97706;
+    --stat-soft: #fef3c7;
+}
 
 /* =========================================================
-   STUDENTS SECTION
+   STUDENT SECTION
 ========================================================= */
 
 .students-section {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.035);
 }
 
 .students-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    gap: 20px;
+    margin-bottom: 25px;
 }
 
 .students-header h2 {
     margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: #14532d;
 }
 
 .students-header p {
-    margin: 6px 0 0;
-    color: #6b7280;
+    margin: 7px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
 }
 
+.students-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
 /* =========================================================
-   BUTTON
+   BUTTONS
 ========================================================= */
 
 .btn-primary {
-    display: inline-block;
-    background: #111827;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #16a34a;
     color: #ffffff;
-    padding: 10px 16px;
-    border-radius: 8px;
+    padding: 11px 17px;
+    border-radius: 9px;
     text-decoration: none;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-}
-
-.btn-primary:hover {
-    opacity: 0.9;
-}
-
-
-/* =========================================================
-   DELETE BUTTON
-========================================================= */
-
-.btn-delete {
-    display: inline-block;
-    background: #dc2626;
-    color: #ffffff;
-    padding: 8px 12px;
-    border-radius: 7px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 800;
     border: none;
     cursor: pointer;
     transition: 0.2s ease;
-}
-
-.btn-delete:hover {
-    background: #b91c1c;
-    transform: translateY(-1px);
-}
-
-
-/* =========================================================
-   TABLE
-========================================================= */
-
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 1150px;
-}
-
-th {
-    text-align: left;
-    padding: 14px;
-    background: #f9fafb;
-    border-bottom: 1px solid #e5e7eb;
-    font-size: 13px;
-    color: #6b7280;
     white-space: nowrap;
 }
 
-td {
-    padding: 16px 14px;
-    border-bottom: 1px solid #f0f0f0;
-    white-space: nowrap;
+.btn-primary:hover {
+    background: #15803d;
+    color: #ffffff;
+    transform: translateY(-2px);
 }
-
-tr:last-child td {
-    border-bottom: none;
-}
-
-.student-name {
-    font-weight: 600;
-}
-
-
-/* =========================================================
-   STATUS BADGES
-========================================================= */
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    display: inline-block;
-}
-
-
-/* PLAYING */
-
-.status-playing {
-    background: #ecfdf5;
-    color: #047857;
-}
-
-.status-playing .status-dot {
-    background: #10b981;
-}
-
-
-/* COMPLETED */
-
-.status-completed {
-    background: #eff6ff;
-    color: #1d4ed8;
-}
-
-.status-completed .status-dot {
-    background: #3b82f6;
-}
-
-
-/* GAME OVER */
-
-.status-game-over {
-    background: #fef2f2;
-    color: #b91c1c;
-}
-
-.status-game-over .status-dot {
-    background: #ef4444;
-}
-
-
-/* PAUSED */
-
-.status-paused {
-    background: #fffbeb;
-    color: #b45309;
-}
-
-.status-paused .status-dot {
-    background: #f59e0b;
-}
-
-
-/* NOT STARTED */
-
-.status-not-started {
-    background: #f3f4f6;
-    color: #4b5563;
-}
-
-.status-not-started .status-dot {
-    background: #9ca3af;
-}
-
-
-/* =========================================================
-   GAME DATA
-========================================================= */
-
-.game-value {
-    font-weight: 600;
-}
-
-.hp-value {
-    font-weight: 600;
-}
-
-.updated-value {
-    color: #6b7280;
-    font-size: 13px;
-}
-
 
 /* =========================================================
    LIVE INDICATOR
@@ -272,13 +333,15 @@ tr:last-child td {
 .live-indicator {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 10px;
+    gap: 8px;
+    padding: 9px 12px;
     background: #ecfdf5;
     color: #047857;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
+    border: 1px solid #bbf7d0;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
 .live-dot {
@@ -290,24 +353,287 @@ tr:last-child td {
 }
 
 @keyframes livePulse {
-
     0% {
         opacity: 1;
         transform: scale(1);
     }
-
     50% {
         opacity: 0.4;
         transform: scale(0.8);
     }
-
     100% {
         opacity: 1;
         transform: scale(1);
     }
-
 }
 
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+thead {
+    background: #f0fdf4;
+}
+
+th {
+    text-align: left;
+    padding: 15px 14px;
+    border-bottom: 1px solid #dcfce7;
+    font-size: 11px;
+    font-weight: 800;
+    color: #166534;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #f9fef9;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================================
+   STUDENT NAME
+========================================================= */
+
+.student-name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.student-avatar {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.student-name {
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.student-subtitle {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+/* =========================================================
+   GRADE BADGE
+========================================================= */
+
+.grade-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #f3f4f6;
+    color: #4b5563;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   GAME STATUS BADGES
+========================================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-playing {
+    background: #dcfce7;
+    color: #047857;
+}
+
+.status-playing .status-dot {
+    background: #10b981;
+}
+
+.status-completed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-completed .status-dot {
+    background: #3b82f6;
+}
+
+.status-game-over {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-game-over .status-dot {
+    background: #ef4444;
+}
+
+.status-paused {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.status-paused .status-dot {
+    background: #f59e0b;
+}
+
+.status-not-started {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.status-not-started .status-dot {
+    background: #9ca3af;
+}
+
+/* =========================================================
+   GAME STAGE
+========================================================= */
+
+.stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: #f3e8ff;
+    color: #7e22ce;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   DIFFICULTY
+========================================================= */
+
+.difficulty-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #fff7ed;
+    color: #c2410c;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+/* =========================================================
+   PLAYER HEALTH
+========================================================= */
+
+.hp-wrapper {
+    min-width: 100px;
+}
+
+.hp-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #374151;
+}
+
+.hp-bar {
+    width: 100%;
+    height: 7px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.hp-fill {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* =========================================================
+   LAST UPDATE
+========================================================= */
+
+.updated-value {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid #fecaca;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-delete:hover {
+    background: #dc2626;
+    color: white;
+    transform: translateY(-1px);
+}
 
 /* =========================================================
    EMPTY STATE
@@ -315,10 +641,32 @@ tr:last-child td {
 
 .empty-state {
     text-align: center;
-    padding: 50px 20px;
+    padding: 65px 20px;
     color: #6b7280;
 }
 
+.empty-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dcfce7;
+    border-radius: 22px;
+    font-size: 34px;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    color: #166534;
+    font-size: 19px;
+}
+
+.empty-state p {
+    margin: 0 0 20px;
+    font-size: 13px;
+}
 
 /* =========================================================
    RESPONSIVE
@@ -332,8 +680,59 @@ tr:last-child td {
 
     .students-header {
         align-items: flex-start;
-        gap: 15px;
         flex-direction: column;
+    }
+
+    .students-header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-content h1 {
+        font-size: 25px;
+    }
+
+    .game-banner {
+        padding: 25px 20px;
+    }
+
+    .banner-content h2 {
+        font-size: 20px;
+    }
+
+    .banner-decoration {
+        font-size: 40px;
+        padding: 0;
+    }
+
+    .students-section {
+        padding: 16px;
+    }
+
+    .students-header h2 {
+        font-size: 18px;
+    }
+
+    .students-header-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .stat-number {
+        font-size: 30px;
     }
 
 }
@@ -341,137 +740,169 @@ tr:last-child td {
 </style>
 
 
-<!-- =========================================================
-     PAGE HEADER
-========================================================= -->
+<div class="dashboard-page">
 
-<div class="page-header">
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
 
-    <h1>
-        Teacher Dashboard
-    </h1>
+    <div class="page-header">
 
-    <p>
-        Manage your students and monitor their learning game
-        performance in real time.
-    </p>
+        <div class="header-content">
 
-</div>
-
-
-<!-- =========================================================
-     METRICS
-========================================================= -->
-
-<div class="stats">
-
-    <!-- TOTAL STUDENTS -->
-
-    <div class="stat-card">
-
-        <div class="stat-label">
-            Total Students
-        </div>
-
-        <div
-            class="stat-number"
-            id="total-students"
-        >
-            {{ total_students|default:"0" }}
-        </div>
-
-    </div>
-
-
-    <!-- GAMES COMPLETED -->
-
-    <div class="stat-card">
-
-        <div class="stat-label">
-            Games Completed
-        </div>
-
-        <div
-            class="stat-number"
-            id="games-completed"
-        >
-            {{ games_completed|default:"0" }}
-        </div>
-
-    </div>
-
-
-    <!-- ACTIVE STUDENTS -->
-
-    <div class="stat-card">
-
-        <div class="stat-label">
-            Active Students
-        </div>
-
-        <div
-            class="stat-number"
-            id="active-students"
-        >
-            {{ active_students|default:"0" }}
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- =========================================================
-     STUDENT MONITORING
-========================================================= -->
-
-<section class="students-section">
-
-    <!-- HEADER -->
-
-    <div class="students-header">
-
-        <div>
-
-            <h2>
-                Student Game Monitoring
-            </h2>
+            <h1>
+                Teacher Dashboard
+            </h1>
 
             <p>
-                Monitor your students' current game activity,
-                progress, health, enemies, and game status.
+                Manage your students, track their adventures,
+                and monitor their learning game progress.
             </p>
 
         </div>
 
+        <div class="header-badge">
+            <span>🎮</span>
+            TEACHER GAME CENTER
+        </div>
 
-        <div
-            style="
-                display: flex;
-                align-items: center;
-                gap: 12px;
-            "
-        >
+    </div>
 
-            <!-- LIVE STATUS -->
 
-            <span class="live-indicator">
+    <!-- =====================================================
+         GAME WELCOME BANNER
+    ====================================================== -->
 
-                <span class="live-dot"></span>
+    <section class="game-banner">
 
-                LIVE MONITORING
+        <div class="banner-content">
 
+            <span class="banner-label">
+                YOUR CLASSROOM ADVENTURE
             </span>
 
+            <h2>
+                Welcome to Your Game Center!
+            </h2>
 
-            <!-- ADD STUDENT -->
+            <p>
+                Keep your students learning, playing,
+                and reaching new milestones.
+            </p>
 
-            <a
-                href="{% url 'add_student' %}"
-                class="btn-primary"
+        </div>
+
+        <div class="banner-decoration" aria-hidden="true">
+            🏆
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         STATISTICS
+    ====================================================== -->
+
+    <div class="stats">
+
+        <!-- TOTAL STUDENTS -->
+
+        <div class="stat-card stat-students">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    👨‍🎓
+                </div>
+
+                <span class="stat-category">
+                    CLASS ROSTER
+                </span>
+
+            </div>
+
+            <div class="stat-label">
+                Total Students
+            </div>
+
+            <div
+                class="stat-number"
+                id="total-students"
             >
-                + Add Student
-            </a>
+                {{ total_students|default:"0" }}
+            </div>
+
+            <div class="stat-description">
+                Students in your classroom
+            </div>
+
+        </div>
+
+
+        <!-- GAMES COMPLETED -->
+
+        <div class="stat-card stat-completed">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    🏆
+                </div>
+
+                <span class="stat-category">
+                    ACHIEVEMENTS
+                </span>
+
+            </div>
+
+            <div class="stat-label">
+                Games Completed
+            </div>
+
+            <div
+                class="stat-number"
+                id="games-completed"
+            >
+                {{ games_completed|default:"0" }}
+            </div>
+
+            <div class="stat-description">
+                Completed game sessions
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVE STUDENTS -->
+
+        <div class="stat-card stat-active">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    ⚡
+                </div>
+
+                <span class="stat-category">
+                    LIVE PLAYERS
+                </span>
+
+            </div>
+
+            <div class="stat-label">
+                Active Students
+            </div>
+
+            <div
+                class="stat-number"
+                id="active-students"
+            >
+                {{ active_students|default:"0" }}
+            </div>
+
+            <div class="stat-description">
+                Students currently playing
+            </div>
 
         </div>
 
@@ -479,354 +910,370 @@ tr:last-child td {
 
 
     <!-- =====================================================
-         TABLE
+         STUDENT GAME MONITORING
     ====================================================== -->
 
-    <div class="table-wrapper">
+    <section class="students-section">
 
-        {% if students %}
 
-            <table>
+        <!-- SECTION HEADER -->
 
-                <thead>
+        <div class="students-header">
 
-                    <tr>
+            <div>
 
-                        <th>
-                            Student
-                        </th>
-
-                        <th>
-                            Grade
-                        </th>
-
-                        <th>
-                            Game Status
-                        </th>
-
-                        <th>
-                            Stage
-                        </th>
-
-                        
-                           
-                       
-
-                       
-                           
-      
-
-                        <th>
-                            Difficulty
-                        </th>
-
-                        <th>
-                            Player HP
-                        </th>
-
-                        <th>
-                            Last Update
-                        </th>
-
-                        <th>
-                            Action
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                    {% for student in students %}
-
-                        <tr>
-
-                            <!-- =================================
-                                 STUDENT
-                            ================================== -->
-
-                            <td class="student-name">
-
-                                {{ student.name }}
-
-                            </td>
-
-
-                            <!-- =================================
-                                 GRADE
-                            ================================== -->
-
-                            <td>
-
-                                {{ student.grade|default:"—" }}
-
-                            </td>
-
-
-                            <!-- =================================
-                                 GAME STATUS
-                            ================================== -->
-
-                            <td>
-
-                                {% if student.game_status %}
-
-                                    {% if student.game_status.status == "playing" %}
-
-                                        <span
-                                            class="
-                                                status-badge
-                                                status-playing
-                                            "
-                                        >
-
-                                            <span class="status-dot"></span>
-
-                                            Playing
-
-                                        </span>
-
-                                    {% elif student.game_status.status == "completed" %}
-
-                                        <span
-                                            class="
-                                                status-badge
-                                                status-completed
-                                            "
-                                        >
-
-                                            <span class="status-dot"></span>
-
-                                            Completed
-
-                                        </span>
-
-                                    {% elif student.game_status.status == "game_over" %}
-
-                                        <span
-                                            class="
-                                                status-badge
-                                                status-game-over
-                                            "
-                                        >
-
-                                            <span class="status-dot"></span>
-
-                                            Game Over
-
-                                        </span>
-
-                                    {% elif student.game_status.status == "paused" %}
-
-                                        <span
-                                            class="
-                                                status-badge
-                                                status-paused
-                                            "
-                                        >
-
-                                            <span class="status-dot"></span>
-
-                                            Paused
-
-                                        </span>
-
-                                    {% else %}
-
-                                        <span
-                                            class="
-                                                status-badge
-                                                status-not-started
-                                            "
-                                        >
-
-                                            <span class="status-dot"></span>
-
-                                            Not Started
-
-                                        </span>
-
-                                    {% endif %}
-
-                                {% else %}
-
-                                    <span
-                                        class="
-                                            status-badge
-                                            status-not-started
-                                        "
-                                    >
-
-                                        <span class="status-dot"></span>
-
-                                        Not Started
-
-                                    </span>
-
-                                {% endif %}
-
-                            </td>
-
-
-                            <!-- =================================
-                                 STAGE
-                            ================================== -->
-
-                            <td>
-
-                                {% if student.game_status %}
-
-                                    <span class="game-value">
-
-                                        Stage
-                                        {{ student.game_status.stage }}
-
-                                    </span>
-
-                                {% else %}
-
-                                    —
-
-                                {% endif %}
-
-                            </td>
-
-
-                            <!-- =================================
-                                 MONSTER
-                            ================================== -->
-                            <!-- =================================
-                                 ENEMY
-                            ================================== -->
-                            <!-- =================================
-                                 DIFFICULTY
-                            ================================== -->
-
-                            <td>
-
-                                {% if student.game_status %}
-
-                                    {{ student.game_status.difficulty|default:"—" }}
-
-                                {% else %}
-
-                                    —
-
-                                {% endif %}
-
-                            </td>
-
-
-                            <!-- =================================
-                                 PLAYER HP
-                            ================================== -->
-
-                            <td>
-
-                                {% if student.game_status %}
-
-                                    <span class="hp-value">
-
-                                        {{ student.game_status.hp }}
-
-                                        /
-
-                                        {{ student.game_status.max_hp }}
-
-                                    </span>
-
-                                {% else %}
-
-                                    —
-
-                                {% endif %}
-
-                            </td>
-
-
-                            <!-- =================================
-                                 LAST UPDATE
-                            ================================== -->
-
-                            <td>
-
-                                {% if student.game_status %}
-
-                                    <span class="updated-value">
-
-                                        {{ student.game_status.updated_at|date:"M d, Y h:i:s A" }}
-
-                                    </span>
-
-                                {% else %}
-
-                                    —
-
-                                {% endif %}
-
-                            </td>
-
-
-                            <!-- =================================
-                                 DELETE
-                            ================================== -->
-
-                            <td>
-
-                                <form
-                                    method="POST"
-                                    action="{% url 'delete_student' student.id %}"
-                                    onsubmit="return confirm('Are you sure you want to delete {{ student.name|escapejs }}? This action cannot be undone.');"
-                                    style="margin: 0;"
-                                >
-
-                                    {% csrf_token %}
-
-                                    <button
-                                        type="submit"
-                                        class="btn-delete"
-                                    >
-                                        Delete
-                                    </button>
-
-                                </form>
-
-                            </td>
-
-                        </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        {% else %}
-
-            <!-- EMPTY STATE -->
-
-            <div class="empty-state">
+                <h2>
+                    🎯 Student Game Monitoring
+                </h2>
 
                 <p>
-                    No students have been added yet.
+                    Track student activity, game progress,
+                    difficulty, health, and status.
                 </p>
+
+            </div>
+
+
+            <div class="students-header-actions">
+
+                <!-- LIVE MONITORING -->
+
+                <span class="live-indicator">
+
+                    <span class="live-dot"></span>
+
+                    LIVE MONITORING
+
+                </span>
+
+
+                <!-- ADD STUDENT -->
 
                 <a
                     href="{% url 'add_student' %}"
                     class="btn-primary"
                 >
-                    Add Your First Student
+                    <span>＋</span>
+                    Add Student
                 </a>
 
             </div>
 
-        {% endif %}
+        </div>
 
-    </div>
 
-</section>
+        <!-- =================================================
+             STUDENT TABLE
+        ================================================== -->
+
+        <div class="table-wrapper">
+
+            {% if students %}
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student
+                            </th>
+
+                            <th>
+                                Grade
+                            </th>
+
+                            <th>
+                                Game Status
+                            </th>
+
+                            <th>
+                                Stage
+                            </th>
+
+                            <th>
+                                Difficulty
+                            </th>
+
+                            <th>
+                                Player HP
+                            </th>
+
+                            <th>
+                                Last Update
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                            <tr>
+
+                                <!-- STUDENT -->
+
+                                <td>
+
+                                    <div class="student-name-wrapper">
+
+                                        <div class="student-avatar">
+                                            {{ student.name|first|default:"?" }}
+                                        </div>
+
+                                        <div>
+
+                                            <span class="student-name">
+                                                {{ student.name }}
+                                            </span>
+
+                                            <span class="student-subtitle">
+                                                Student Player
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- GRADE -->
+
+                                <td>
+
+                                    <span class="grade-badge">
+                                        {{ student.grade|default:"—" }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- GAME STATUS -->
+
+                                <td>
+
+                                    {% if student.game_status %}
+
+                                        {% if student.game_status.status == "playing" %}
+
+                                            <span class="status-badge status-playing">
+                                                <span class="status-dot"></span>
+                                                Playing
+                                            </span>
+
+                                        {% elif student.game_status.status == "completed" %}
+
+                                            <span class="status-badge status-completed">
+                                                <span class="status-dot"></span>
+                                                Completed
+                                            </span>
+
+                                        {% elif student.game_status.status == "game_over" %}
+
+                                            <span class="status-badge status-game-over">
+                                                <span class="status-dot"></span>
+                                                Game Over
+                                            </span>
+
+                                        {% elif student.game_status.status == "paused" %}
+
+                                            <span class="status-badge status-paused">
+                                                <span class="status-dot"></span>
+                                                Paused
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status-badge status-not-started">
+                                                <span class="status-dot"></span>
+                                                Not Started
+                                            </span>
+
+                                        {% endif %}
+
+                                    {% else %}
+
+                                        <span class="status-badge status-not-started">
+                                            <span class="status-dot"></span>
+                                            Not Started
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- STAGE -->
+
+                                <td>
+
+                                    {% if student.game_status %}
+
+                                        <span class="stage-badge">
+                                            ⭐ Stage {{ student.game_status.stage }}
+                                        </span>
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- DIFFICULTY -->
+
+                                <td>
+
+                                    {% if student.game_status %}
+
+                                        <span class="difficulty-badge">
+                                            {{ student.game_status.difficulty|default:"—" }}
+                                        </span>
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- PLAYER HP -->
+
+                                <td>
+
+                                    {% if student.game_status %}
+
+                                        <div class="hp-wrapper">
+
+                                            <div class="hp-text">
+
+                                                <span>
+                                                    ❤️ {{ student.game_status.hp }}/{{ student.game_status.max_hp }}
+                                                </span>
+
+                                            </div>
+
+                                            <div class="hp-bar">
+
+                                                <div
+                                                    class="hp-fill"
+                                                    style="width: {% if student.game_status.max_hp > 0 %}{% widthratio student.game_status.hp student.game_status.max_hp 100 %}{% else %}0{% endif %}%;"
+                                                ></div>
+
+                                            </div>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- LAST UPDATE -->
+
+                                <td>
+
+                                    {% if student.game_status %}
+
+                                        <span class="updated-value">
+                                            {{ student.game_status.updated_at|date:"M d, Y h:i:s A" }}
+                                        </span>
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- DELETE -->
+
+                                <td>
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'delete_student' student.id %}"
+                                        onsubmit="return confirm('Are you sure you want to delete {{ student.name|escapejs }}? This action cannot be undone.');"
+                                        style="margin: 0;"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="btn-delete"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        🎮
+                    </div>
+
+                    <h3>
+                        Your Adventure Starts Here!
+                    </h3>
+
+                    <p>
+                        You haven't added any students yet.
+                        Add your first student to begin monitoring
+                        their learning game progress.
+                    </p>
+
+                    <a
+                        href="{% url 'add_student' %}"
+                        class="btn-primary"
+                    >
+                        ＋ Add Your First Student
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
 
 
 <!-- =========================================================
@@ -838,10 +1285,8 @@ tr:last-child td {
 (function () {
 
     /*
-     * Refresh the dashboard automatically.
-     *
-     * The page reloads every 5 seconds so the teacher
-     * can see the latest GameStatus information.
+     * Refresh dashboard every 5 seconds
+     * to display the latest student game information.
      */
 
     const REFRESH_INTERVAL = 5000;
@@ -853,18 +1298,9 @@ tr:last-child td {
 
         refreshTimer = setInterval(function () {
 
-            /*
-             * Do not refresh while the browser tab is hidden.
-             */
-
             if (document.hidden) {
                 return;
             }
-
-
-            /*
-             * Reload the dashboard.
-             */
 
             window.location.reload();
 
@@ -876,16 +1312,10 @@ tr:last-child td {
     startMonitoring();
 
 
-    /*
-     * Stop timer when page is leaving.
-     */
-
     window.addEventListener("beforeunload", function () {
 
         if (refreshTimer) {
-
             clearInterval(refreshTimer);
-
         }
 
     });
